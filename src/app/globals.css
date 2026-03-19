@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  --font-body: "Open Sans", sans-serif;
+  --font-heading: "Playfair Display", serif;
+  --color-petal: #ef80a1;
+  --color-petal-deep: #d55f84;
+  --color-ink: #23181d;
+  --color-mocha: #6f5a63;
+  --color-porcelain: #fff8f8;
+  --color-champagne: #f5e5e8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top right, rgba(239, 128, 161, 0.22), transparent 22rem),
+    linear-gradient(180deg, #fffaf9, #fff4f6 55%, #fff8f8);
+  color: var(--color-mocha);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-serif {
+  font-family: var(--font-heading);
+}
+
+a {
+  text-decoration: none;
+}
+
+.section-shell {
+  margin-inline: auto;
+  max-width: 80rem;
+  padding: 5rem 1rem;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-petal-deep);
+}
+
+.section-title {
+  color: var(--color-ink);
+  font-size: clamp(2.4rem, 4vw, 4.25rem);
+  line-height: 0.98;
+}
+
+.section-copy {
+  max-width: 42rem;
+  font-size: 0.98rem;
+  line-height: 1.95;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.95rem 1.45rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.button-primary {
+  background: linear-gradient(135deg, var(--color-petal), var(--color-petal-deep));
+  color: white;
+  box-shadow: 0 18px 45px rgba(213, 95, 132, 0.28);
+}
+
+.button-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 20px 50px rgba(213, 95, 132, 0.34);
+}
+
+.button-secondary {
+  border: 1px solid rgba(35, 24, 29, 0.1);
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--color-ink);
+}
+
+.button-secondary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(213, 95, 132, 0.22);
+  color: var(--color-petal-deep);
+}
+
+.service-card {
+  display: grid;
+  gap: 1.25rem;
+  border: 1px solid rgba(245, 229, 232, 0.95);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 248, 248, 0.95));
+  padding: 1.35rem;
+  border-radius: 2rem;
+  box-shadow: 0 20px 55px rgba(35, 24, 29, 0.06);
+}
+
+.shadow-soft {
+  box-shadow: 0 24px 64px rgba(35, 24, 29, 0.09);
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  transition: color 180ms ease;
+}
+
+.footer-link:hover {
+  color: var(--color-petal);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(35, 24, 29, 0.1);
+  background: white;
+  padding: 0.95rem 1rem;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid rgba(239, 128, 161, 0.28);
+  outline-offset: 1px;
+}
+
+@media (min-width: 640px) {
+  .section-shell {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-shell {
+    padding-block: 6rem;
+    padding-inline: 2rem;
+  }
+}
