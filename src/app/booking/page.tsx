@@ -36,8 +36,9 @@ export default function BookingPage() {
     event.preventDefault();
     setIsSubmitting(true);
     setStatus({ type: "idle" });
+    const form = event.currentTarget;
 
-    const formData = new FormData(event.currentTarget);
+    const formData = new FormData(form);
     const fields = Object.fromEntries(formData.entries());
     const tracking = getPortalTrackingFields();
 
@@ -78,7 +79,7 @@ export default function BookingPage() {
       });
 
       if (result.ok) {
-        event.currentTarget.reset();
+        form.reset();
       }
     } catch (error) {
       console.error("Portal form submit failed", error);
