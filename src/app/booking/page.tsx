@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 
+import { Reveal } from "@/components/reveal";
 import { bookingUrl, siteData } from "@/data/site";
 import { getPortalTrackingFields, trackPortalEvent } from "@/lib/portal-tracking";
 
@@ -102,7 +103,8 @@ export default function BookingPage() {
   return (
     <section className="section-shell">
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="rounded-[2.25rem] bg-[var(--color-ink)] p-8 text-white shadow-soft">
+        <Reveal className="relative overflow-hidden rounded-[2.25rem] bg-[var(--color-ink)] p-8 text-white shadow-soft" direction="left">
+          <div className="pointer-events-none absolute -right-14 top-8 h-52 w-52 rounded-full bg-[rgba(255,219,229,0.14)] blur-3xl" />
           <p className="eyebrow text-[var(--color-champagne)]">Booking</p>
           <h1 className="font-serif text-5xl leading-[0.95]">Choose instant online booking or request a tailored recommendation.</h1>
           <p className="mt-5 text-sm leading-7 text-white/74">
@@ -127,9 +129,9 @@ export default function BookingPage() {
               <li>The best phone number or email for follow-up</li>
             </ul>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="rounded-[2.25rem] border border-[var(--color-champagne)] bg-white p-8 shadow-soft">
+        <Reveal className="premium-panel rounded-[2.25rem] p-8" delay={120}>
           <p className="eyebrow">Consultation Request</p>
           <h2 className="mt-3 font-serif text-4xl text-[var(--color-ink)]">Tell the salon what you have in mind.</h2>
           <form className="mt-8 grid gap-4" onSubmit={handleSubmit}>
@@ -164,7 +166,7 @@ export default function BookingPage() {
               {status.message}
             </p>
           ) : null}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

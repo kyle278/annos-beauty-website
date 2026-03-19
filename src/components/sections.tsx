@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { Reveal } from "@/components/reveal";
 import { bookingUrl, faqs, highlights, services, siteData } from "@/data/site";
 
 export function HeroSection() {
@@ -10,8 +11,10 @@ export function HeroSection() {
         <Image src={siteData.heroImage} alt="" fill priority className="object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(35,24,29,0.84),rgba(35,24,29,0.35))]" />
       </div>
+      <div className="pointer-events-none absolute inset-x-0 top-24 h-40 bg-[radial-gradient(circle,rgba(255,219,229,0.35),transparent_60%)] blur-3xl" />
+      <div className="pointer-events-none absolute -right-12 top-32 h-56 w-56 rounded-full bg-[rgba(239,128,161,0.14)] blur-3xl" />
       <div className="relative mx-auto grid min-h-[82svh] max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
-        <div className="space-y-8 text-white">
+        <Reveal className="space-y-8 text-white" delay={80}>
           <p className="eyebrow text-[var(--color-champagne)]">Hair and Beauty Salon in Carlow</p>
           <div className="space-y-5">
             <h1 className="max-w-3xl font-serif text-5xl leading-[0.95] sm:text-6xl lg:text-7xl">
@@ -29,15 +32,19 @@ export function HeroSection() {
               Explore Services
             </Link>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="grid gap-4 rounded-[2rem] border border-white/15 bg-white/12 p-6 backdrop-blur md:grid-cols-2">
+        <Reveal
+          className="glass-card grid gap-4 rounded-[2rem] p-6 md:grid-cols-2"
+          delay={180}
+          direction="right"
+        >
           {highlights.map((highlight) => (
-            <div key={highlight} className="rounded-[1.5rem] bg-white/14 p-5">
+            <div key={highlight} className="rounded-[1.5rem] border border-white/10 bg-white/14 p-5 transition-transform duration-300 ease-out hover:-translate-y-1">
               <p className="font-serif text-2xl text-white">{highlight}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -47,7 +54,7 @@ export function IntroSection() {
   return (
     <section className="section-shell">
       <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
-        <div className="space-y-5">
+        <Reveal className="space-y-5" direction="left">
           <p className="eyebrow">A Salon That Feels Personal</p>
           <h2 className="section-title">A polished, friendly space for regular appointments and fresh confidence.</h2>
           <p className="section-copy">
@@ -56,11 +63,15 @@ export function IntroSection() {
           <p className="section-copy">
             Whether you are refreshing your colour, planning a new look, tidying brows, or getting ready for an event, the focus stays on results that suit your style and a visit that feels easy from start to finish.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Image src="/images/gallery-1.jpg" alt="Salon hair styling" width={640} height={720} className="h-72 w-full rounded-[2rem] object-cover shadow-soft sm:h-80" />
-          <Image src="/images/gallery-2.jpg" alt="Beauty treatment" width={640} height={720} className="h-72 w-full rounded-[2rem] object-cover shadow-soft sm:mt-12 sm:h-80" />
+          <Reveal className="image-frame" delay={120}>
+            <Image src="/images/gallery-1.jpg" alt="Salon hair styling" width={640} height={720} className="h-72 w-full rounded-[2rem] object-cover shadow-soft sm:h-80" />
+          </Reveal>
+          <Reveal className="image-frame sm:mt-12" delay={220}>
+            <Image src="/images/gallery-2.jpg" alt="Beauty treatment" width={640} height={720} className="h-72 w-full rounded-[2rem] object-cover shadow-soft sm:h-80" />
+          </Reveal>
         </div>
       </div>
     </section>
@@ -70,7 +81,7 @@ export function IntroSection() {
 export function ServicesPreview() {
   return (
     <section className="section-shell bg-white">
-      <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <Reveal className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-4">
           <p className="eyebrow">Popular Services</p>
           <h2 className="section-title max-w-2xl">Hair and beauty services designed for everyday upkeep and standout moments.</h2>
@@ -78,17 +89,17 @@ export function ServicesPreview() {
         <Link href="/services" className="button-secondary max-w-max">
           View All Services
         </Link>
-      </div>
+      </Reveal>
 
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {services.map((service) => (
-          <article key={service.title} className="service-card">
+        {services.map((service, index) => (
+          <Reveal key={service.title} as="article" className="service-card" delay={index * 90}>
             <Image src={service.image} alt={service.title} width={640} height={520} className="h-64 w-full rounded-[1.75rem] object-cover" />
             <div className="space-y-3 p-1">
               <h3 className="font-serif text-2xl text-[var(--color-ink)]">{service.title}</h3>
               <p className="text-sm leading-7 text-[var(--color-mocha)]">{service.description}</p>
             </div>
-          </article>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -98,7 +109,8 @@ export function ServicesPreview() {
 export function BookingBanner() {
   return (
     <section className="section-shell">
-      <div className="rounded-[2.5rem] bg-[var(--color-ink)] px-6 py-10 text-white shadow-soft sm:px-10 lg:flex lg:items-center lg:justify-between">
+      <Reveal className="relative overflow-hidden rounded-[2.5rem] bg-[var(--color-ink)] px-6 py-10 text-white shadow-soft sm:px-10 lg:flex lg:items-center lg:justify-between">
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_top_right,rgba(255,219,229,0.18),transparent_55%)]" />
         <div className="space-y-3">
           <p className="eyebrow text-[var(--color-champagne)]">Ready When You Are</p>
           <h2 className="font-serif text-4xl">Book online or ask for guidance before you commit.</h2>
@@ -114,7 +126,7 @@ export function BookingBanner() {
             Request a Consultation
           </Link>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -123,8 +135,10 @@ export function StorySection() {
   return (
     <section className="section-shell bg-white">
       <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-        <Image src="/images/gallery-3.jpg" alt="Salon result" width={900} height={1200} className="h-[34rem] w-full rounded-[2.5rem] object-cover shadow-soft" />
-        <div className="space-y-5">
+        <Reveal className="image-frame" direction="left">
+          <Image src="/images/gallery-3.jpg" alt="Salon result" width={900} height={1200} className="h-[34rem] w-full rounded-[2.5rem] object-cover shadow-soft" />
+        </Reveal>
+        <Reveal className="space-y-5" delay={120}>
           <p className="eyebrow">About Annos Beauty</p>
           <h2 className="section-title">A local salon experience that combines style, comfort, and consistency.</h2>
           <p className="section-copy">
@@ -134,13 +148,17 @@ export function StorySection() {
             This draft keeps that warmth while elevating the presentation with clearer messaging, stronger structure, and a booking-first user journey that helps more of the right clients take the next step.
           </p>
           <ul className="grid gap-3 sm:grid-cols-2">
-            {highlights.map((item) => (
-              <li key={item} className="rounded-[1.25rem] border border-[var(--color-champagne)] bg-[var(--color-porcelain)] px-4 py-4 text-sm font-semibold text-[var(--color-ink)]">
+            {highlights.map((item, index) => (
+              <li
+                key={item}
+                className="premium-panel rounded-[1.25rem] px-4 py-4 text-sm font-semibold text-[var(--color-ink)]"
+                style={{ transitionDelay: `${index * 60}ms` }}
+              >
                 {item}
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -149,16 +167,16 @@ export function StorySection() {
 export function FaqSection() {
   return (
     <section className="section-shell">
-      <div className="mx-auto max-w-3xl space-y-6 text-center">
+      <Reveal className="mx-auto max-w-3xl space-y-6 text-center">
         <p className="eyebrow">Frequently Asked Questions</p>
         <h2 className="section-title">Helpful answers before you book.</h2>
-      </div>
+      </Reveal>
       <div className="mx-auto mt-10 grid max-w-3xl gap-4">
-        {faqs.map((faq) => (
-          <article key={faq.question} className="rounded-[1.75rem] border border-[var(--color-champagne)] bg-white p-6 shadow-soft">
+        {faqs.map((faq, index) => (
+          <Reveal key={faq.question} as="article" className="premium-panel rounded-[1.75rem] p-6" delay={index * 90}>
             <h3 className="font-serif text-2xl text-[var(--color-ink)]">{faq.question}</h3>
             <p className="mt-3 text-sm leading-7 text-[var(--color-mocha)]">{faq.answer}</p>
-          </article>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -169,7 +187,7 @@ export function ContactMap() {
   return (
     <section className="section-shell bg-white">
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="rounded-[2.25rem] bg-[var(--color-porcelain)] p-8 shadow-soft">
+        <Reveal className="premium-panel rounded-[2.25rem] p-8" direction="left">
           <p className="eyebrow">Visit The Salon</p>
           <h2 className="section-title text-4xl">Find Annos Beauty in central Carlow.</h2>
           <div className="mt-6 space-y-4 text-sm leading-7 text-[var(--color-mocha)]">
@@ -181,14 +199,16 @@ export function ContactMap() {
               Email <a href={`mailto:${siteData.email}`} className="text-[var(--color-petal-deep)]">{siteData.email}</a>
             </p>
           </div>
-        </div>
-        <iframe
-          title="Annos Beauty map"
-          src={siteData.mapEmbedUrl}
-          className="min-h-[24rem] w-full rounded-[2.25rem] border-0 shadow-soft"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+        </Reveal>
+        <Reveal delay={120} direction="right">
+          <iframe
+            title="Annos Beauty map"
+            src={siteData.mapEmbedUrl}
+            className="min-h-[24rem] w-full rounded-[2.25rem] border-0 shadow-soft"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </Reveal>
       </div>
     </section>
   );
