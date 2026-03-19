@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 
 import { bookingUrl, siteData } from "@/data/site";
+import { getPortalTrackingFields, trackPortalEvent } from "@/lib/portal-tracking";
 
 type Status = {
   type: "idle" | "success" | "error";
@@ -19,28 +20,62 @@ export default function BookingPage() {
     setStatus({ type: "idle" });
 
     const formData = new FormData(event.currentTarget);
-    const payload = Object.fromEntries(formData.entries());
+    const fields = Object.fromEntries(formData.entries());
+    const tracking = getPortalTrackingFields();
 
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
+    trackPortalEvent(
+      "form_submit",
+      {
+        page_path: `${window.location.pathname}${window.location.search}`,
       },
-      body: JSON.stringify(payload),
-    });
+      {
+        form_slug: "consultation-request",
+        form_id: "consultation-request",
+        page_type: "booking",
+      },
+    );
 
-    const result = (await response.json()) as { ok: boolean; message: string };
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
 
-    setStatus({
-      type: result.ok ? "success" : "error",
-      message: result.message,
-    });
+    try {
+      const response = await fetch("/api/portal-form-submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          formSlug: "consultation-request",
+          fields,
+          tracking,
+        }),
+        signal: controller.signal,
+      });
 
-    if (result.ok) {
-      event.currentTarget.reset();
+      const result = (await response.json()) as { ok: boolean; message: string };
+
+      setStatus({
+        type: result.ok ? "success" : "error",
+        message: result.message,
+      });
+
+      if (result.ok) {
+        event.currentTarget.reset();
+      }
+    } catch (error) {
+      const message =
+        error instanceof Error && error.name === "AbortError"
+          ? "The enquiry request timed out before the portal responded. Please try again."
+          : "Your message could not be sent right now. Please try again in a moment.";
+
+      setStatus({
+        type: "error",
+        message,
+      });
+    } finally {
+      window.clearTimeout(timeout);
+      setIsSubmitting(false);
     }
-
-    setIsSubmitting(false);
   }
 
   return (
