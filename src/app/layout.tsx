@@ -61,13 +61,17 @@ export default function RootLayout({
               id="ingenium-tracker-init"
               strategy="afterInteractive"
               dangerouslySetInnerHTML={{
-                __html: `window.addEventListener("DOMContentLoaded", function () {
-  if (!window.IngeniumTracker) return;
-  window.IngeniumTracker.init({
-    endpoint: ${JSON.stringify(trackingEndpoint)},
-    siteId: ${JSON.stringify(trackingSiteId)}
-  });
-});`,
+                __html: `(function initIngeniumTracker() {
+  if (window.IngeniumTracker) {
+    window.IngeniumTracker.init({
+      endpoint: ${JSON.stringify(trackingEndpoint)},
+      siteId: ${JSON.stringify(trackingSiteId)}
+    });
+    return;
+  }
+
+  window.setTimeout(initIngeniumTracker, 100);
+})();`,
               }}
             />
             <PortalAnalytics />
