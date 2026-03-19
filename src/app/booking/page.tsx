@@ -10,6 +10,24 @@ type Status = {
   message?: string;
 };
 
+async function parseSubmitResponse(response: Response) {
+  const contentType = response.headers.get("content-type") || "";
+
+  if (contentType.includes("application/json")) {
+    const result = (await response.json()) as { ok?: boolean; message?: string };
+    return {
+      ok: Boolean(result.ok),
+      message: result.message || (response.ok ? "Request completed." : "Request failed."),
+    };
+  }
+
+  const text = await response.text();
+  return {
+    ok: response.ok,
+    message: text.trim() || (response.ok ? "Request completed." : `Request failed with HTTP ${response.status}.`),
+  };
+}
+
 export default function BookingPage() {
   const [status, setStatus] = useState<Status>({ type: "idle" });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -52,7 +70,7 @@ export default function BookingPage() {
         signal: controller.signal,
       });
 
-      const result = (await response.json()) as { ok: boolean; message: string };
+      const result = await parseSubmitResponse(response);
 
       setStatus({
         type: result.ok ? "success" : "error",
@@ -63,6 +81,8 @@ export default function BookingPage() {
         event.currentTarget.reset();
       }
     } catch (error) {
+      console.error("Portal form submit failed", error);
+
       const message =
         error instanceof Error && error.name === "AbortError"
           ? "The enquiry request timed out before the portal responded. Please try again."
